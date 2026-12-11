@@ -1,0 +1,11 @@
+--- a/.github/workflows/ci.yml
++++ b/.github/workflows/ci.yml
+@@ -26,7 +26,7 @@
+     runs-on: ubuntu-latest
+     strategy:
+       matrix:
+-        python-version: ["3.9", "3.11", "3.13"]
++        python-version: ["3.10", "3.11", "3.13"]
+     steps:
+       - uses: actions/checkout@v4
+       - uses: actions/setup-python@v5

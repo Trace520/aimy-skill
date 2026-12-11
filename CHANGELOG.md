@@ -1,5 +1,36 @@
 # Changelog
 
+## [3.8.2] - 2026-12-11
+
+反序列化武器化版本：把骨架 payload 换成真实 gadget 链，并修好挂掉的 CI。
+
+### 主要变更
+- **修 CI 红标**: `.github/workflows/ci.yml` 的 test matrix `3.9` → `3.10`。
+  新 GitHub Runner 升 Ubuntu 26.04 后不再提供 Python 3.9 x64（`The version '3.9'
+  with architecture 'x64' was not found`），导致 `test (3.9)` 构建失败、其余 job 被 cancel。
+  同步 `CLAUDE.md` 的最低版本口径。
+- **反序列化 gadget 升级为真实链**: `tools/deser_weaponizer.py` 里 `build_java_*` /
+  `build_ruby_rce` / `build_dotnet_rce` 原是「接受 `cmd` 但产物与命令无关」的骨架，
+  现改为真实可用载荷：
+  - **新增 `tools/java_gadget.py`**: 以真实 JVM（JDK17 + commons-collections 3.2.1）
+    生成并验证过的 CC6 / URLDNS 序列化流为黄金模板，通过 JOS `TC_STRING` 长度补丁
+    注入 `cmd` / callback URL，其余 classdesc / handle / transformer 链原样保留。
+  - **CC6**: 反射调用 `Runtime.exec(cmd)`；实测 `ObjectInputStream.readObject()` 时创建 marker 文件。
+  - **URLDNS**: 反序列化触发对 callback host 的 DNS 查询（纯 JDK，无需第三方库）。
+  - **Ruby**: 生成 cmd 真嵌入的 Marshal 流（原为静态 base64，与入参无关）。
+  - **.NET**: 生成 cmd 真嵌入的 `ObjectDataProvider` XAML（原为 17 字节静态骨架）。
+  - 模板固化为包资源 `data/deser_templates/*.bin`，`tools/resources.py` 加 `read_bytes()`，
+    `pyproject.toml` 的 `data` package-data 加 `deser_templates/*.bin`（wheel 已验证打包）。
+
+### 验证
+- **JVM 端到端**: CC6 模板 + Python 替换后的 payload 经 `VerifyCC` 读回，`Runtime.exec`
+  确实执行注入命令（marker 文件创建）；URLDNS 模板生成成功。
+- 新增 `tests/test_java_gadget_real.py`（12 用例：JOS 字符串长度不变量、命令/回调注入、
+  gadget 类描述符保留、任意命令/中文命令），更新 `tests/test_deser_weaponize_coverage.py`
+  的旧骨架断言。**56 相关用例全绿**。
+- **全量 `pytest tests/`：3044 passed**（零回归）。`ruff check` / `ruff format` 全绿。
+- wheel 构建成功，`data/deser_templates/{cc6,urldns}.bin` 与 `tools/java_gadget.py` 均在包内。
+
 ## [3.8.1] - 2026-12-08
 
 渗透链版本：检测之后，补上"能不能进"。

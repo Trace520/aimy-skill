@@ -149,7 +149,7 @@ py-modules = ["main"]
 
 [tool.setuptools.package-data]
 payload_seeds = ["*.yml"]
-data = ["*.json"]
+data = ["*.json", "deser_templates/*.bin"]
 wordlists = ["*.txt", "*.rule", "*.conf"]
 
 [build-system]

@@ -47,7 +47,7 @@
   规则文件在 `wordlists/hashcat_common.rule` 与 `wordlists/john_custom.conf`；仅用于已授权目标。
 
 ## 开发约定
-- Python >= 3.9（CI 覆盖 3.9 / 3.11 / 3.13），依赖见 `pyproject.toml` / `requirements.txt`
+- Python >= 3.10（CI 覆盖 3.10 / 3.11 / 3.13；3.9 在新 Runner 的 Ubuntu 26.04 已无可用包），依赖见 `pyproject.toml` / `requirements.txt`
 - 代码风格：ruff，`line-length = 100`；提交前跑 `ruff format .`
 - 测试：pytest，`testpaths = ["tests"]`，默认带覆盖率统计且 `--cov-fail-under=80`
       默认离线；联网用例加 `@pytest.mark.online`，用 `--run-online` 显式开启

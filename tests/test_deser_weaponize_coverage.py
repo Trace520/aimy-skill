@@ -76,18 +76,25 @@ class TestJavaBuilders:
     def test_processbuilder(self):
         payload = dw.build_java_processbuilder("id")
         assert payload.startswith(MAGIC)
-        assert b"java.lang.ProcessBuilder" in payload
+        # 复用真 RCE 链（CC6），必须含命令字符串与完整序列化结构
+        assert b"id" in payload
+        assert len(payload) > 500
+        assert b"java.util.HashSet" in payload
 
     def test_jndi_ldap(self):
         payload = dw.build_java_jndi_ldap("ldap://cb.test:1")
         assert payload.startswith(MAGIC)
-        assert b"LdapClient" in payload
+        # 外带探测链：回调主机必须真嵌入 payload
         assert b"cb.test" in payload
+        assert b"java.util.HashMap" in payload
 
     def test_commonscollections(self):
         payload = dw.build_java_commonscollections("id")
         assert payload.startswith(MAGIC)
-        assert len(payload) == 59
+        # CC6 完整 gadget（非 59 字节骨架），JNI 实测可触发 RCE
+        assert len(payload) > 1000
+        assert b"java.util.HashSet" in payload
+        assert b"ChainedTransformer" in payload or b"TiedMapEntry" in payload
 
 
 class TestPhpBuilders:
@@ -157,7 +164,10 @@ class TestOtherBuilders:
 
     def test_dotnet(self):
         decoded = base64.b64decode(dw.build_dotnet_rce("id"))
-        assert len(decoded) == 17
+        # 真 ObjectDataProvider XAML（cmd 嵌入），非 17 字节静态骨架
+        assert b"ObjectDataProvider" in decoded
+        assert b"id" in decoded
+        assert len(decoded) > 100
 
     def test_yaml(self):
         payload = dw.build_yaml_rce("cb.test")

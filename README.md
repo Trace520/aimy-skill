@@ -13,7 +13,7 @@
 <p><strong>维护状态：持续维护中</strong></p>
 项目可以继续更新了，兄弟们
 
-<p>当前版本 v3.8.1：新增渗透链——上传绕过→WebShell 验证执行、SQLi→文件读写/命令执行。欢迎提交 Issue / PR。</p>
+<p>当前版本 v3.8.2：反序列化武器化升级——CC6/URLDNS 真实 gadget 链（JVM 实测可触发 RCE/DNS），修复 CI Python 3.9 缺失。欢迎提交 Issue / PR。</p>
 <div align="center">
     <a href="https://aimy-skill.netlify.app/"><b>🌐 官网</b></a> •
     <a href="#-核心优势"><b>✨ 优势</b></a> •
@@ -26,7 +26,7 @@
 <br>
 
 <div align="center">
-    <img src="https://img.shields.io/badge/version-3.8.1-00A67E?style=for-the-badge&logo=semver&logoColor=white" alt="version">
+    <img src="https://img.shields.io/badge/version-3.8.2-00A67E?style=for-the-badge&logo=semver&logoColor=white" alt="version">
     <img src="https://img.shields.io/badge/Python-3.9%2B-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="python">
     <img src="https://img.shields.io/badge/modules-149-orange?style=for-the-badge" alt="modules">
     <img src="https://img.shields.io/badge/skills-104-8B5CF6?style=for-the-badge" alt="skills">
@@ -99,7 +99,7 @@ python -m venv .venv
 
 ```bash
 python -m build --wheel
-pip install dist/aimy_skill-3.8.1-py3-none-any.whl
+pip install dist/aimy_skill-3.8.2-py3-none-any.whl
 ```
 
 安装后先运行能力自检，确认依赖、Kali、Playwright、OOB 和目录权限：

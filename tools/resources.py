@@ -11,6 +11,11 @@ def read_text(package: str, filename: str) -> str:
     return resources.files(package).joinpath(filename).read_text(encoding="utf-8")
 
 
+def read_bytes(package: str, filename: str) -> bytes:
+    """Read a bundled binary file from a package (editable + wheel safe)."""
+    return resources.files(package).joinpath(filename).read_bytes()
+
+
 def iter_text_files(package: str, suffix: str) -> Iterator[Tuple[str, str]]:
     """Yield ``(filename, text)`` for files ending with ``suffix`` in a package."""
     try:
@@ -22,4 +27,4 @@ def iter_text_files(package: str, suffix: str) -> Iterator[Tuple[str, str]]:
             yield entry.name, entry.read_text(encoding="utf-8")
 
 
-__all__ = ["read_text", "iter_text_files"]
+__all__ = ["read_text", "read_bytes", "iter_text_files"]

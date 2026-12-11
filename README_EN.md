@@ -1,6 +1,6 @@
 <picture>
-    <source media="(prefers-color-scheme: light)" srcset="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=700&size=36&pause=1000&color=00FF88&center=true&vCenter=true&width=700&lines=aimy-skill+v3.8.1;AI-Ready+Penetration+Test+Kit;149+Modules+%C2%B7+98+CLI+Commands">
-    <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=700&size=36&pause=1000&color=00A67E&center=true&vCenter=true&width=700&lines=aimy-skill+v3.8.1;AI-Ready+Penetration+Test+Kit;149+Modules+%C2%B7+98+CLI+Commands" alt="aimy-skill typing banner">
+    <source media="(prefers-color-scheme: light)" srcset="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=700&size=36&pause=1000&color=00FF88&center=true&vCenter=true&width=700&lines=aimy-skill+v3.8.2;AI-Ready+Penetration+Test+Kit;149+Modules+%C2%B7+98+CLI+Commands">
+    <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=700&size=36&pause=1000&color=00A67E&center=true&vCenter=true&width=700&lines=aimy-skill+v3.8.2;AI-Ready+Penetration+Test+Kit;149+Modules+%C2%B7+98+CLI+Commands" alt="aimy-skill typing banner">
   </picture>
 
 <h1 align="center">🚀 aimy-skill</h1>
@@ -13,7 +13,7 @@
 
 <p><strong>Maintenance status: actively maintained.</strong></p>
 
-<p>Current version v3.8.1: new exploit chain — upload bypass → WebShell verified execution, SQLi → file read/write &amp; command execution. Issues and PRs are welcome.</p>
+<p>Current version v3.8.2: deserialization weaponization upgrade — real CC6/URLDNS gadget chains (JVM-verified RCE/DNS), CI Python 3.9 fix. Issues and PRs are welcome.</p>
 
 <div align="center">
     <a href="https://aimy-skill.netlify.app/"><b>🌐 Website</b></a> •
@@ -27,7 +27,7 @@
 <br>
 
 <div align="center">
-    <img src="https://img.shields.io/badge/version-3.8.1-00A67E?style=for-the-badge&logo=semver&logoColor=white" alt="version">
+    <img src="https://img.shields.io/badge/version-3.8.2-00A67E?style=for-the-badge&logo=semver&logoColor=white" alt="version">
     <img src="https://img.shields.io/badge/Python-3.9%2B-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="python">
     <img src="https://img.shields.io/badge/modules-149-orange?style=for-the-badge" alt="modules">
     <img src="https://img.shields.io/badge/skills-104-8B5CF6?style=for-the-badge" alt="skills">
@@ -96,7 +96,7 @@ Or build and install the wheel directly (payload seeds and the CMS vulnerability
 
 ```bash
 python -m build --wheel
-pip install dist/aimy_skill-3.8.1-py3-none-any.whl
+pip install dist/aimy_skill-3.8.2-py3-none-any.whl
 ```
 
 After installing, run the capability check to confirm dependencies, Kali, Playwright, OOB and directory permissions:
