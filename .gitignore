@@ -1,0 +1,72 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.pyc~
+*.pyo~
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Virtual env
+.env
+.venv/
+venv/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Project
+*.pkl
+*.log
+/session.json
+output/
+reports/
+.cache/
+.coverage
+.coverage.*
+htmlcov/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+pre-commit/
+
+
+# Environment
+.env.local
+.env.production
+
+# Data
+data/sessions/
+data/*.json
+data/*.log
+data/*.db
+data/*.db-shm
+data/*.db-wal
+# 功能数据必须入库 (cms 指纹/漏洞库), 排除上面的通配
+!data/cms_vulns.json
+!data/cms_map.json
+!data/fingerprint.json
+!data/tools.json
+# 敏感: 扫描目标清单与扫描产物不得入库 (含真实目标 IP, 历史中已存在的需另行清理)
+data/src_targets.txt
+data/backup_leaks.json
+data/backup_leaks_full.json
+
+# Editor / agent state
+.omc/
+.opencode/
+.agent/
+.kilo/
+.workbuddy/

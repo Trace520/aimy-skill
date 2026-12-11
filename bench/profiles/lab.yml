@@ -1,0 +1,59 @@
+# 内置 mock 靶场 (lab_server.py) ground-truth —— 用于 harness 自身冒烟验证
+# 起靶场: python lab_server.py  (监听 127.0.0.1:18774)
+
+profile: lab
+requires_login: false
+base_url: http://127.0.0.1:18774
+
+cases:
+  - {name: sqli_error,  vuln_class: sqli,  level: any, path: /sqli_error,  param: id,   expected: true}
+  - {name: sqli_bool,   vuln_class: sqli,  level: any, path: /sqli_bool,   param: id,   expected: true}
+  - {name: sqli_union,  vuln_class: sqli,  level: any, path: /sqli_union,  param: id,   expected: true}
+  - {name: sqli_post,   vuln_class: sqli,  level: any, path: /sqli_post,   param: id,   expected: true, method: POST, note: form POST 契约}
+  - {name: xss_reflect, vuln_class: xss,   level: any, path: /xss_reflect, param: q,    expected: true}
+  - {name: xss_attr,    vuln_class: xss,   level: any, path: /xss_attr,    param: q,    expected: true, note: 属性上下文}
+  - {name: xss_js,      vuln_class: xss,   level: any, path: /xss_js,      param: q,    expected: true, note: script 字符串上下文}
+  - {name: xss_post,    vuln_class: xss,   level: any, path: /xss_post,    param: q,    expected: true, method: POST, note: form POST 契约}
+  - {name: cmdi,        vuln_class: cmdi,  level: any, path: /cmdi,        param: cmd,  expected: true}
+  - {name: ssti,        vuln_class: ssti,  level: any, path: /ssti,        param: name, expected: true}
+  - {name: ssti_alt,    vuln_class: ssti,  level: any, path: /ssti_alt,    param: name, expected: true, note: "备用引擎 ${7*7}"}
+  - {name: lfi,         vuln_class: lfi,   level: any, path: /lfi,         param: file, expected: true}
+  - {name: lfi_hardened, vuln_class: lfi,  level: any, path: /lfi_hardened, param: file, expected: true, note: 仅 ....// 或 %2f 可绕过}
+  - {name: nosql,       vuln_class: nosqli, level: any, path: /nosql,      param: id,   expected: true}
+  - {name: nosqli_get,  vuln_class: nosqli, level: any, path: /nosqli_get, param: id,   expected: true, note: GET 操作符注入}
+  - {name: ssrf_metadata, vuln_class: ssrf, level: any, path: /ssrf,       param: url,  expected: true, note: 服务端抓取返回云元数据}
+  - {name: jwt_weak,    vuln_class: jwt,   level: any, path: /jwt_weak,   param: token, expected: true, note: 页面 JWT 使用弱密钥}
+  - {name: deser_php,   vuln_class: deser, level: any, path: /deser,      param: data, expected: true, method: POST, note: PHP unserialize 错误}
+  - {name: clean_sqli,  vuln_class: sqli,  level: any, path: /clean_sqli,  param: q,    expected: false, note: 参数化查询, 必须 TN}
+  - {name: clean_xss,   vuln_class: xss,   level: any, path: /clean_xss,   param: q,    expected: false, note: HTML 转义回显, 必须 TN}
+  - {name: clean_attr,  vuln_class: xss,   level: any, path: /clean_attr,  param: q,    expected: false, note: 属性上下文已转义, 必须 TN}
+  - {name: clean_ssti,  vuln_class: ssti,  level: any, path: /clean_ssti,  param: name, expected: false, note: 字面量回显不求值, 必须 TN}
+  - {name: clean_ssrf,  vuln_class: ssrf,  level: any, path: /clean_ssrf,  param: url,  expected: false, timeout: 1, note: 抓取失败, 必须 TN}
+  - {name: jwt_clean,   vuln_class: jwt,   level: any, path: /jwt_clean,  param: token, expected: false, note: 强密钥 JWT, 必须 TN}
+  - {name: clean_deser, vuln_class: deser, level: any, path: /clean_deser, param: data, expected: false, method: POST, note: 正常反序列化响应, 必须 TN}
+
+  # --- carrier matrix: the vulnerable value lives outside the query string ---
+  - {name: sqli_cookie, vuln_class: sqli, level: any, path: /sqli_cookie, param: id, expected: true, carrier: cookie, carrier_name: uid, note: "注入点仅在 Cookie: uid, query 传参无效"}
+  - {name: sqli_header, vuln_class: sqli, level: any, path: /sqli_header, param: id, expected: true, carrier: header, carrier_name: X-Forwarded-For, note: "注入点仅在 X-Forwarded-For 头"}
+  - {name: clean_cookie, vuln_class: sqli, level: any, path: /clean_cookie, param: id, expected: false, carrier: cookie, carrier_name: uid, note: "Cookie 承载但服务端安全, 必须 TN"}
+
+  # --- stored XSS: write then re-render on a second request ---
+  - {name: xss_stored, vuln_class: xss_stored, level: any, path: /xss_store, param: comment, expected: true, method: POST, note: "存储后二次渲染未转义"}
+  - {name: clean_store, vuln_class: xss_stored, level: any, path: /clean_store, param: comment, expected: false, method: POST, note: "存储后 HTML 转义, 必须 TN"}
+
+  # --- open redirect: query carrier vs cookie carrier ---
+  - {name: redirect_query, vuln_class: open_redirect, level: any, path: /redirect, param: next, expected: true, note: "next 参数直接进 Location"}
+  - {name: redirect_cookie, vuln_class: open_redirect, level: any, path: /redirect_cookie, param: next, expected: true, carrier: cookie, carrier_name: next, note: "跳转目标取自 Cookie: next, query 传参无效"}
+  - {name: clean_redirect, vuln_class: open_redirect, level: any, path: /clean_redirect, param: next, expected: false, note: "不跳转, 必须 TN"}
+
+  # --- stored SSTI: write then render through a template engine ---
+  - {name: ssti_stored, vuln_class: ssti_stored, level: any, path: /ssti_store, param: name, expected: true, method: POST, note: "存储后 jinja 风格求值"}
+  - {name: clean_store_ssti, vuln_class: ssti_stored, level: any, path: /clean_store_ssti, param: name, expected: false, method: POST, note: "存储后原样输出不求值, 必须 TN"}
+
+  # --- OpenAPI surface: spec declares auth, anonymous read still works ---
+  - {name: api_surface_unauth, vuln_class: api_surface, level: any, path: /v3/api-docs, param: x, expected: true, note: "spec 声明鉴权的接口匿名可读"}
+  - {name: clean_api_surface, vuln_class: api_surface, level: any, path: /secure, param: x, expected: false, note: "spec 下全部接口 401, 必须 TN"}
+
+  # --- upload -> webshell: bypass matrix + marker proof of execution ---
+  - {name: upload_shell, vuln_class: upload_shell, level: any, path: /upload, param: file, expected: true, method: POST, note: "php 上传后 GET 回 marker, 才算拿到访问"}
+  - {name: clean_upload, vuln_class: upload_shell, level: any, path: /upload_strict, param: file, expected: false, method: POST, note: "仅接受图片扩展名, 必须 TN"}
